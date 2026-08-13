@@ -1,0 +1,1043 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f8f8fb;
+  color: #1d1d1f;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* ----------------------------------
+   AUTH
+---------------------------------- */
+
+.authPage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(117, 71, 232, 0.12),
+      transparent 35%
+    ),
+    #f8f8fb;
+}
+
+.authCard {
+  width: 100%;
+  max-width: 420px;
+  padding: 34px;
+  background: white;
+  border: 1px solid #ececf2;
+  border-radius: 20px;
+  box-shadow:
+    0 18px 50px
+    rgba(0, 0, 0, 0.08);
+}
+
+.authLogo {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      135deg,
+      #9168ff,
+      #6d3fe0
+    );
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.authCard h1 {
+  margin: 18px 0 5px;
+  font-size: 30px;
+}
+
+.authCard > p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.authTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 26px;
+  margin-bottom: 22px;
+}
+
+.authTab {
+  padding: 11px;
+  border-radius: 9px;
+  border: 1px solid #ddd;
+  background: white;
+  color: #555;
+}
+
+.authTab:hover {
+  border-color: #7547e8;
+}
+
+.activeAuthTab {
+  border-color: #7547e8;
+  background: #f3efff;
+  color: #7547e8;
+  font-weight: 600;
+}
+
+.authCard label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.authCard input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9d9e0;
+  border-radius: 9px;
+  outline: none;
+  background: white;
+}
+
+.authCard input:focus {
+  border-color: #7547e8;
+  box-shadow:
+    0 0 0 3px
+    rgba(117, 71, 232, 0.08);
+}
+
+.authButton {
+  width: 100%;
+  margin-top: 23px;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #7547e8;
+  color: white;
+  font-weight: 600;
+}
+
+.authButton:hover:not(:disabled) {
+  background: #6840d3;
+}
+
+.authError {
+  margin-top: 14px !important;
+  color: #d93025 !important;
+  font-size: 13px !important;
+  line-height: 1.4;
+}
+
+.authMessage {
+  margin-top: 14px !important;
+  color: #27864b !important;
+  font-size: 13px !important;
+  line-height: 1.4;
+}
+
+/* ----------------------------------
+   MAIN APP
+---------------------------------- */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 230px;
+  background: white;
+  border-right: 1px solid #e8e8ee;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logoArea h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.logoArea span {
+  font-size: 11px;
+  color: #888;
+}
+
+.logoIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  background:
+    linear-gradient(
+      135deg,
+      #9168ff,
+      #6d3fe0
+    );
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 35px;
+}
+
+nav button {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 12px;
+  border-radius: 8px;
+  color: #555;
+}
+
+nav button:hover,
+nav .active {
+  background: #f1ebff;
+  color: #7245e5;
+}
+
+.proBox {
+  margin-top: auto;
+  background: #f5efff;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.proBox strong {
+  font-size: 13px;
+}
+
+.proBox p {
+  font-size: 12px;
+  color: #777;
+  line-height: 1.4;
+}
+
+.proBox button {
+  width: 100%;
+  padding: 9px;
+  border-radius: 8px;
+  border: 1px solid #7650dd;
+  background: white;
+  color: #7650dd;
+}
+
+.proBox button:hover {
+  background: #faf8ff;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+header {
+  min-height: 95px;
+  background: white;
+  border-bottom: 1px solid #e6e6eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 32px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+header p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.purpleButton {
+  border: none !important;
+  background: #7547e8 !important;
+  color: white !important;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.purpleButton:hover:not(:disabled) {
+  background: #6840d3 !important;
+}
+
+/* ----------------------------------
+   CREATE PIN
+---------------------------------- */
+
+.workspace {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+}
+
+.settings {
+  background: white;
+  padding: 28px;
+  border-right: 1px solid #e6e6eb;
+  min-height: calc(100vh - 95px);
+}
+
+.settings h3,
+.results h3,
+.seoCard h3 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #d9d9e0;
+  outline: none;
+  background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #7547e8;
+  box-shadow:
+    0 0 0 3px
+    rgba(117, 71, 232, 0.06);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.styleButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.styleButtons button {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+
+.styleButtons button:hover {
+  border-color: #7547e8;
+}
+
+.styleButtons .styleActive {
+  border-color: #7547e8;
+  background: #f3efff;
+  color: #7547e8;
+}
+
+.brandAppliedBox {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f5f0ff;
+  border: 1px solid #e2d8ff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brandAppliedBox strong {
+  font-size: 12px;
+  color: #6f43df;
+}
+
+.brandAppliedBox span {
+  font-size: 13px;
+  color: #555;
+}
+
+.generateButton {
+  width: 100%;
+  border: none;
+  background: #7547e8;
+  color: white;
+  padding: 13px;
+  margin-top: 25px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.generateButton:hover:not(:disabled) {
+  background: #6840d3;
+}
+
+.generatorError {
+  color: #d93025;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+.results {
+  padding: 28px;
+}
+
+.sectionDescription {
+  margin-top: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.pinGrid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+  gap: 18px;
+}
+
+.pin {
+  height: 410px;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  box-shadow:
+    0 5px 20px
+    rgba(0, 0, 0, 0.09);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.pin:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 9px 24px
+    rgba(0, 0, 0, 0.12);
+}
+
+.selectedPin {
+  position: relative;
+}
+
+.pinText {
+  text-align: center;
+  padding: 27px 18px;
+}
+
+.pinText span {
+  font-size: 50px;
+  font-weight: bold;
+}
+
+.pinText h2 {
+  font-size: 25px;
+  margin: 5px 0 15px;
+}
+
+.pinText small {
+  display: inline-block;
+  background: #f0c98e;
+  padding: 7px 10px;
+  border-radius: 4px;
+}
+
+.darkText {
+  color: white;
+}
+
+.seoCard {
+  margin-top: 25px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #e6e6eb;
+  border-radius: 14px;
+}
+
+.keywordList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.keywordList span {
+  padding: 8px 11px;
+  background: #f0f0f4;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.bottomButtons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bottomButtons button {
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: white;
+}
+
+.bottomButtons button:hover:not(:disabled) {
+  border-color: #7547e8;
+}
+
+.saveMessage {
+  color: #27864b;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ----------------------------------
+   PROJECTS
+---------------------------------- */
+
+.projectsPage {
+  padding: 30px;
+}
+
+.projectsStatus {
+  padding: 35px;
+  text-align: center;
+  color: #777;
+}
+
+.projectsError {
+  margin-bottom: 20px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: #fff1f0;
+  color: #d93025;
+  font-size: 13px;
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(270px, 1fr)
+    );
+  gap: 24px;
+}
+
+.projectCard {
+  background: white;
+  border: 1px solid #e6e6eb;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow:
+    0 6px 20px
+    rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.projectCard:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 30px
+    rgba(0, 0, 0, 0.1);
+}
+
+.projectImage {
+  height: 350px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.projectOverlay {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  color: white;
+}
+
+.projectOverlay h2 {
+  margin: 0 0 12px;
+  font-size: 25px;
+  line-height: 1.1;
+  text-shadow:
+    0 2px 7px
+    rgba(0, 0, 0, 0.25);
+}
+
+.projectOverlay span {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.94
+    );
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.projectContent {
+  padding: 19px;
+}
+
+.projectMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.projectStyle {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #f3efff;
+  color: #7547e8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.projectMeta small {
+  color: #999;
+  font-size: 11px;
+}
+
+.projectContent h3 {
+  margin: 12px 0 8px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.projectContent p {
+  margin: 0 0 15px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.projectActions {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      3,
+      1fr
+    );
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.projectActions button {
+  min-width: 0;
+  padding: 9px 7px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  color: #555;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.projectActions button:hover:not(:disabled) {
+  border-color: #7547e8;
+  color: #7547e8;
+  background: #faf8ff;
+}
+
+.projectActions .deleteButton {
+  color: #b3261e;
+}
+
+.projectActions .deleteButton:hover:not(:disabled) {
+  border-color: #d93025;
+  background: #fff3f2;
+  color: #d93025;
+}
+
+.emptyProjects {
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.emptyProjectsIcon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 17px;
+  background: #f3efff;
+  color: #7547e8;
+  font-size: 27px;
+}
+
+.emptyProjects h2 {
+  margin: 0 0 8px;
+}
+
+.emptyProjects p {
+  margin: 0 0 20px;
+  color: #777;
+  font-size: 14px;
+}
+
+/* ----------------------------------
+   BRAND KIT
+---------------------------------- */
+
+.brandKitPage {
+  padding: 30px;
+}
+
+.brandKitLayout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.brandKitCard {
+  background: white;
+  border: 1px solid #e6e6eb;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow:
+    0 6px 20px
+    rgba(0, 0, 0, 0.05);
+}
+
+.brandKitCard h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.brandKitCard .sectionDescription {
+  margin-bottom: 18px;
+}
+
+.brandColorRow {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 14px;
+  align-items: end;
+  margin-top: 14px;
+}
+
+.brandColorRow > div {
+  min-width: 0;
+}
+
+.brandColorRow label {
+  margin-top: 0;
+}
+
+.brandColorRow input[type='color'] {
+  width: 100%;
+  height: 48px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.brandPreview {
+  min-height: 360px;
+  margin-top: 24px;
+  border-radius: 16px;
+  padding: 26px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 8px 24px
+    rgba(0, 0, 0, 0.12);
+}
+
+.brandPreview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.08),
+      rgba(0, 0, 0, 0.28)
+    );
+  pointer-events: none;
+}
+
+.brandPreview > * {
+  position: relative;
+  z-index: 1;
+}
+
+.brandPreviewLogo {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 7px;
+}
+
+.brandPreview span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.brandPreview h2 {
+  margin: 0 0 18px;
+  font-size: 30px;
+  line-height: 1.1;
+  color: white;
+}
+
+.brandPreview button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 15px;
+  color: #1d1d1f;
+  font-weight: 700;
+}
+
+.applyBrandButton {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: 1px solid #7547e8;
+  border-radius: 9px;
+  background: white;
+  color: #7547e8;
+  font-weight: 600;
+}
+
+.applyBrandButton:hover {
+  background: #f7f3ff;
+}
+
+.brandKitPage .saveMessage {
+  margin-top: 18px;
+}
+
+/* ----------------------------------
+   TABLET
+---------------------------------- */
+
+@media (max-width: 1000px) {
+  .sidebar {
+    display: none;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .settings {
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid #e6e6eb;
+  }
+
+  .pinGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .projectsGrid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .brandKitLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----------------------------------
+   MOBILE
+---------------------------------- */
+
+@media (max-width: 650px) {
+  header {
+    height: auto;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  header p {
+    font-size: 13px;
+  }
+
+  header .purpleButton {
+    padding: 12px 15px;
+    white-space: nowrap;
+  }
+
+  .settings,
+  .results {
+    padding: 20px;
+  }
+
+  .pin {
+    height: 480px;
+  }
+
+  .seoCard {
+    padding: 20px;
+  }
+
+  .bottomButtons {
+    flex-direction: column;
+  }
+
+  .bottomButtons button {
+    width: 100%;
+  }
+
+  .authPage {
+    padding: 16px;
+  }
+
+  .authCard {
+    padding: 26px 22px;
+  }
+
+  .authCard h1 {
+    font-size: 27px;
+  }
+
+  .projectsPage {
+    padding: 20px;
+  }
+
+  .projectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .projectImage {
+    height: 440px;
+  }
+
+  .projectActions {
+    grid-template-columns: 1fr;
+  }
+
+  .projectActions button {
+    width: 100%;
+    padding: 11px;
+  }
+
+  .brandKitPage {
+    padding: 20px;
+  }
+
+  .brandKitCard {
+    padding: 20px;
+  }
+
+  .brandColorRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .brandPreview {
+    min-height: 320px;
+  }
+
+  .brandPreview h2 {
+    font-size: 26px;
+  }
+}
